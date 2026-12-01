@@ -1,0 +1,4 @@
+export const initialOrders = [
+  { id: "SHP-2026-1042", date: "2026-10-26", status: "Delivered", paymentStatus: "Paid", total: 238, customer: "Alex Morgan", email: "customer@shopify.demo", items: [{ productId: "p2", name: "Studio Wireless Headphones", quantity: 1, price: 149 }, { productId: "p4", name: "Classic Oversized Hoodie", quantity: 1, price: 58 }], address: "24 Market Street, San Francisco, CA 94105", tracking: ["Order Placed", "Processing", "Shipped", "Out for Delivery", "Delivered"] },
+  { id: "SHP-2026-1031", date: "2026-10-18", status: "Shipped", paymentStatus: "Paid", total: 179, customer: "Alex Morgan", email: "customer@shopify.demo", items: [{ productId: "p8", name: "Active Performance Watch", quantity: 1, price: 179 }], address: "24 Market Street, San Francisco, CA 94105", tracking: ["Order Placed", "Processing", "Shipped"] }
+];

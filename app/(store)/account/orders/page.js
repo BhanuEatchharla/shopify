@@ -1,0 +1,4 @@
+"use client";
+import Link from "next/link";
+import { useAppSelector } from "@/hooks/redux";
+export default function OrdersPage(){const user=useAppSelector(s=>s.auth.user);const orders=useAppSelector(s=>s.orders.items.filter(o=>!user||o.email===user.email));return <div className="panel" style={{padding:20}}><h2 style={{font:"700 18px Manrope"}}>Order history</h2><div className="table-wrap"><table className="data-table"><thead><tr><th>Order ID</th><th>Date</th><th>Amount</th><th>Payment</th><th>Status</th><th></th></tr></thead><tbody>{orders.map(o=><tr key={o.id}><td>{o.id}</td><td>{o.date}</td><td>${o.total.toFixed(2)}</td><td>{o.paymentStatus}</td><td><span className="status-pill">{o.status}</span></td><td><Link className="text-link" href={`/account/orders/${o.id}`}>View</Link></td></tr>)}</tbody></table></div>{!orders.length&&<p className="muted">No orders yet.</p>}</div>}

@@ -1,0 +1,3 @@
+"use client";
+import { useAppSelector } from "@/hooks/redux";
+export default function CustomersPage(){const orders=useAppSelector(s=>s.orders.items);const customers=[...new Map(orders.map(o=>[o.email,{name:o.customer,email:o.email}])).values()];return <div className="panel" style={{padding:20}}><h2 style={{font:"700 18px Manrope"}}>Customers</h2><div className="table-wrap"><table className="data-table"><thead><tr><th>Name</th><th>Email</th><th>Orders</th></tr></thead><tbody>{customers.map(c=><tr key={c.email}><td>{c.name}</td><td>{c.email}</td><td>{orders.filter(o=>o.email===c.email).length}</td></tr>)}</tbody></table></div></div>}

@@ -1,0 +1,4 @@
+import Link from "next/link";
+import ProductCatalog from "@/components/ProductCatalog";
+import { categories } from "@/data/categories";
+export default async function CategoryPage({params}){const {slug}=await params;const category=categories.find(c=>c.slug===slug);if(!category)return <div className="container page-hero"><h1>Category not found</h1><Link href="/categories">Browse categories</Link></div>;return <div className="container"><div className="page-hero"><div className="breadcrumbs"><Link href="/">Home</Link> / <Link href="/categories">Categories</Link> / {category.name}</div><span className="eyebrow">SHOP BY CATEGORY</span><h1>{category.name}</h1><p>{category.description}</p><div className="variant-options">{category.subcategories.map(s=><Link className="variant-option" href={`/products?category=${encodeURIComponent(s)}`} key={s}>{s}</Link>)}</div></div><ProductCatalog initialCategory={category.name}/></div>}

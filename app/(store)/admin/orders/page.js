@@ -1,0 +1,4 @@
+"use client";
+import { useAppDispatch,useAppSelector } from "@/hooks/redux";
+import { updateOrderStatus } from "@/features/orders/orderSlice";
+export default function AdminOrders(){const orders=useAppSelector(s=>s.orders.items);const dispatch=useAppDispatch();return <div className="panel" style={{padding:20}}><h2 style={{font:"700 18px Manrope"}}>Order management</h2><div className="table-wrap"><table className="data-table"><thead><tr><th>Order</th><th>Customer</th><th>Total</th><th>Status</th><th>Update status</th></tr></thead><tbody>{orders.map(o=><tr key={o.id}><td>{o.id}</td><td>{o.customer}</td><td>${o.total.toFixed(2)}</td><td>{o.status}</td><td><select className="form-control" value={o.status} onChange={e=>dispatch(updateOrderStatus({id:o.id,status:e.target.value}))}>{["Order Placed","Processing","Shipped","Out for Delivery","Delivered","Cancelled"].map(s=><option key={s}>{s}</option>)}</select></td></tr>)}</tbody></table></div></div>}

@@ -1,0 +1,3 @@
+"use client";
+import { useAppSelector } from "@/hooks/redux";
+export default function ProfilePage(){const user=useAppSelector(s=>s.auth.user);return <div className="panel" style={{padding:24}}><h2 style={{font:"700 18px Manrope"}}>Profile information</h2><p className="muted">Your demo account details.</p><div className="spec-list"><div className="spec-row"><span>Name</span><b>{user?.name||"Guest shopper"}</b></div><div className="spec-row"><span>Email</span><b>{user?.email||"Not signed in"}</b></div><div className="spec-row"><span>Role</span><b>{user?.role||"Guest"}</b></div></div><p className="muted" style={{fontSize:11}}>Profile editing can be connected to a secure customer API in a production backend.</p></div>}

@@ -1,0 +1,5 @@
+"use client";
+import { useState } from "react";
+import { categories as seed } from "@/data/categories";
+import { toast } from "sonner";
+export default function AdminCategories(){const [items,setItems]=useState(seed);const [name,setName]=useState("");return <div className="panel" style={{padding:20}}><h2 style={{font:"700 18px Manrope"}}>Category management</h2><form style={{display:"flex",gap:8,margin:"18px 0"}} onSubmit={e=>{e.preventDefault();setItems(v=>[...v,{slug:name.toLowerCase().replaceAll(" ","-"),name,description:"New demo category",image:seed[0].image,subcategories:[]}]);setName("");toast.success("Category added locally")}}><input className="form-control" value={name} onChange={e=>setName(e.target.value)} placeholder="New category name" required/><button className="btn btn-primary">Add</button></form>{items.map(c=><div className="summary-line" key={c.slug}><b>{c.name}</b><button className="text-link" onClick={()=>setItems(v=>v.filter(x=>x.slug!==c.slug))}>Delete</button></div>)}</div>}
